@@ -6,19 +6,19 @@ The project will use Laravel Pint as an automatic code formatting tool to mainta
 
 Laravel Pint is installed as a development dependency using Composer:
 
-composer require laravel/pint --dev
+`composer require laravel/pint --dev`
 
 **Usage**
 
 To check and format the project's code, run:
 
-./vendor/bin/pint
+`./vendor/bin/pint`
 
 This command will review the PHP files in the project and automatically apply the necessary formatting corrections.
 
 It can also be run in test mode to identify which files require changes without modifying them:
 
-./vendor/bin/pint --test
+`./vendor/bin/pint --test`
 
 **Workflow**
 
