@@ -76,6 +76,8 @@
 * El controlador no debe definir ni contener elementos pertenecientes a la interfaz o capa visual.
 * El controlador únicamente prepara y entrega los datos necesarios para la respuesta.
 
+***
+
 ## 4. Reglas para Modelos y Bases de Datos (Eloquent)
 
 ### Encapsulamiento
@@ -126,6 +128,8 @@ Métodos relacionados con otros modelos, objetos complejos o colecciones.
 * Las migraciones deben ejecutarse de manera cronológica.
 * No se debe modificar manualmente la estructura de la base de datos cuando el cambio pueda realizarse mediante una migration.
 
+***
+
 ## 5. Reglas para Vistas (Blade & HTML)
 
 ### Blade
@@ -157,6 +161,8 @@ Métodos relacionados con otros modelos, objetos complejos o colecciones.
 * Los textos de las vistas no deben estar codificados permanentemente en un único idioma cuando requieran soporte multilingüe.
 * Se debe utilizar el sistema de Localization proporcionado por Laravel.
 
+***
+
 ## 6. Reglas de Estado y Configuración
 
 ### Sesiones
@@ -168,6 +174,8 @@ Métodos relacionados con otros modelos, objetos complejos o colecciones.
 * El archivo .env se utiliza para la configuración específica del entorno local.
 * El archivo .env nunca debe subirse al control de versiones.
 * Las credenciales, contraseñas, claves API y demás información sensible deben mantenerse fuera del repositorio.
+
+***
 
 ## 7. Inversión de Dependencias y Arquitectura (SOLID & DIP)
 
