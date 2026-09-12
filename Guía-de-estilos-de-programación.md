@@ -22,4 +22,4 @@ It can also be run in test mode to identify which files require changes without 
 
 **Workflow**
 
-Laravel Pint must be executed before making a commit or push to the repository. This ensures that all team members follow the same formatting standard and prevents unnecessary differences in the code.
+Laravel Pint must be executed before making a `commit` or `push` to the repository. This ensures that all team members follow the same formatting standard and prevents unnecessary differences in the code.
