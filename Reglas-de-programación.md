@@ -6,9 +6,9 @@
 - Todo el código del proyecto debe estar escrito **100% en inglés**, incluyendo nombres de clases, métodos, variables, atributos, rutas, mensajes y demás elementos del código.
 - Se debe aplicar el principio **DRY (Don't Repeat Yourself)**, evitando duplicar lógica innecesariamente.
 - No se deben dejar instrucciones de depuración como `echo`, `die()` o `dd()` en código destinado a producción.
-- El proyecto debe utilizar **Laravel Pint** para estandarizar automáticamente el formato del código y mantener una estructura consistente basada en estándares como PSR-12.
+- El proyecto debe utilizar **Laravel Pint** para estandarizar automáticamente el formato del código.
 - Ningun archivo debe tener comentarios, excepto, el archivo correspondiente al modelo para listar los atributos de la clase. 
-- Todo el equipo debe utilizar Laravel Pint para mantener un formato de código uniforme.
+
 
 ---
 
