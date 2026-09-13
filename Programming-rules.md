@@ -8,10 +8,10 @@
 - No se deben dejar instrucciones de depuración como `echo`, `die()` o `dd()` en código destinado a producción.
 - El proyecto debe utilizar **Laravel Pint** para estandarizar automáticamente el formato del código.
 - Ningun archivo debe tener comentarios, excepto, el archivo correspondiente al modelo para listar los atributos de la clase. 
-• Todos los archivos deben incluir en la parte superior un comentario con la información del autor del código.
-• Los nombres de las clases deben escribirse en singular y con PascalCase (ejemplo: Product, Payment).
-• Los nombres de las variables y de las instancias de objetos deben comenzar en minúscula y utilizar camelCase (ejemplo: $product, $payment).
-• Está strictly prohibido utilizar variables globales.
+* Todos los archivos deben incluir en la parte superior un comentario con la información del autor del código.
+* Los nombres de las clases deben escribirse en singular y con PascalCase (ejemplo: Product, Payment).
+* Los nombres de las variables y de las instancias de objetos deben comenzar en minúscula y utilizar camelCase (ejemplo: $product, $payment).
+* Está strictly prohibido utilizar variables globales.
 
 ---
 
@@ -29,10 +29,10 @@
   - Funciones complejas.
 - Se debe utilizar el formato **String-based reference** para definir las rutas.
 * Los segmentos principales de las URLs deben almacenarse en variables en camelCase e inglés y reutilizarse mediante concatenación (ejemplo: $basePath = '/'; $productPath = 'products';).
-• Todas las rutas deben tener obligatoriamente un nombre asignado mediante el método ->name() escrito en minúsculas y camelCase.
-• Los parámetros numéricos que reciban los métodos de las rutas deben restringirse explícitamente agregando ->whereNumber('id').
-• Utilizar el verbo HTTP correspondiente según la acción realizada (GET para consultar, POST para guardar, PUT/PATCH para actualizar, DELETE para eliminar).
-• Está prohibido modificar datos mediante rutas con verbo GET.
+* Todas las rutas deben tener obligatoriamente un nombre asignado mediante el método ->name() escrito en minúsculas y camelCase.
+* Los parámetros numéricos que reciban los métodos de las rutas deben restringirse explícitamente agregando ->whereNumber('id').
+* Utilizar el verbo HTTP correspondiente según la acción realizada (GET para consultar, POST para guardar, PUT/PATCH para actualizar, DELETE para eliminar).
+* Está prohibido modificar datos mediante rutas con verbo GET.
 
 ---
 
@@ -45,10 +45,10 @@
 - Los controladores no deben contener lógica de negocio compleja.
 - Está prohibido importar o invocar un controlador desde otro controlador.
 - La lógica reutilizable debe aislarse en clases independientes, como **Service Objects**.
-Los controladores no deben crear dependencias reutilizables utilizando new ni resolverlas mediante app(); deben recibirse mediante inyección de dependencias en el constructor.
-• El controlador debe procesar la creación o actualización de registros utilizando únicamente los datos retornados por $request->validated().
-• Los métodos que muestran vistas deben retornar : View, los que redireccionan deben retornar : RedirectResponse y las acciones sin retorno : void.
-•Todas las claves dentro del arreglo asociativo $viewData deben estar en camelCase.
+* Los controladores no deben crear dependencias reutilizables utilizando new ni resolverlas mediante app(); deben recibirse mediante inyección de dependencias en el constructor.
+* El controlador debe procesar la creación o actualización de registros utilizando únicamente los datos retornados por $request->validated().
+* Los métodos que muestran vistas deben retornar : View, los que redireccionan deben retornar : RedirectResponse y las acciones sin retorno : void.
+* Todas las claves dentro del arreglo asociativo $viewData deben estar en camelCase.
 
 
 ### Validaciones
@@ -140,13 +140,13 @@ Métodos relacionados con otros modelos, objetos complejos o colecciones.
 * Las migraciones deben ejecutarse de manera cronológica.
 * No se debe modificar manualmente la estructura de la base de datos cuando el cambio pueda realizarse mediante una migration.
 * Cada modelo debe guardarse dentro de app/Models/ en singular y PascalCase.
-• Es obligatorio documentar en el encabezado de cada modelo un bloque PHPDoc con la anotación @property para listar todas las columnas de la tabla y sus tipos de datos (este es el único comentario permitido en la clase).
-• Los atributos del modelo no deben declararse como propiedades privadas normales, ya que Eloquent los administra dinámicamente mediante $attributes.
-•Los getters deben manipular internamente $this->attributes['column']. Los setters deben recibir un parámetro tipado, retornar : void y asignar mediante $this->attributes['column'].
-•  El identificador principal debe contar únicamente con el método getId(): int. Está estrictamente prohibido crear setId().
-• Los modelos deben declarar explícitamente public $timestamps = true;, $fillable y $guarded = ['id'];.
-• No se debe incluir el trait use HasFactory; en la clase si no existe físicamente un archivo Factory correspondiente en la carpeta database/factories.
-• Toda migración debe tener los métodos up() y down() tipados explícitamente con : void. El método down() debe revertir exactamente lo realizado en up().
+* Es obligatorio documentar en el encabezado de cada modelo un bloque PHPDoc con la anotación @property para listar todas las columnas de la tabla y sus tipos de datos (este es el único comentario permitido en la clase).
+* Los atributos del modelo no deben declararse como propiedades privadas normales, ya que Eloquent los administra dinámicamente mediante $attributes.
+* Los getters deben manipular internamente $this->attributes['column']. Los setters deben recibir un parámetro tipado, retornar : void y asignar mediante $this->attributes['column'].
+* El identificador principal debe contar únicamente con el método getId(): int. Está estrictamente prohibido crear setId().
+* Los modelos deben declarar explícitamente public $timestamps = true;, $fillable y $guarded = ['id'];.
+* No se debe incluir el trait use HasFactory; en la clase si no existe físicamente un archivo Factory correspondiente en la carpeta database/factories.
+* Toda migración debe tener los métodos up() y down() tipados explícitamente con : void. El método down() debe revertir exactamente lo realizado en up().
 
 ***
 
@@ -194,11 +194,11 @@ Métodos relacionados con otros modelos, objetos complejos o colecciones.
 * El archivo .env se utiliza para la configuración específica del entorno local.
 * El archivo .env nunca debe subirse al control de versiones.
 * Las credenciales, contraseñas, claves API y demás información sensible deben mantenerse fuera del repositorio.
-Cada controlador que retorne vistas debe tener una carpeta asociada en resources/views/, escrita en singular y minúscula (ejemplo: resources/views/payment/).
-• Al mostrar atributos de objetos en las plantillas Blade, se debe llamar obligatoriamente a sus getters (ejemplo: {{ $product->getName() }}).
-• Los formularios de edición o eliminación deben especificar el método correspondiente mediante @method('PUT') o @method('DELETE').
-• Los mensajes de error de validación deben mostrarse utilizando la variable $errors.
-• Está prohibido utilizar @vite o depender de compilación mediante NPM. Los archivos estáticos (CSS, JS, imágenes) deben ubicarse directamente dentro de public/ y enlazarse utilizando la función helper asset().
+* Cada controlador que retorne vistas debe tener una carpeta asociada en resources/views/, escrita en singular y minúscula (ejemplo: resources/views/payment/).
+* Al mostrar atributos de objetos en las plantillas Blade, se debe llamar obligatoriamente a sus getters (ejemplo: {{ $product->getName() }}).
+* Los formularios de edición o eliminación deben especificar el método correspondiente mediante @method('PUT') o @method('DELETE').
+* Los mensajes de error de validación deben mostrarse utilizando la variable $errors.
+* Está prohibido utilizar @vite o depender de compilación mediante NPM. Los archivos estáticos (CSS, JS, imágenes) deben ubicarse directamente dentro de public/ y enlazarse utilizando la función helper asset().
 
 ***
 
@@ -208,5 +208,5 @@ Cada controlador que retorne vistas debe tener una carpeta asociada en resources
 * Las dependencias deben definirse mediante interfaces.
 * La implementación concreta debe vincularse mediante un Service Provider.
 * En los constructores de las clases no se debe utilizar la promoción de propiedades. Se debe declarar la propiedad privada en la cabecera de la clase y asignarla manualmente dentro del cuerpo del constructor.
-• Dentro de cualquier clase, el orden de declaración debe ser: constantes, propiedades, constructor y finalmente los métodos.
+* Dentro de cualquier clase, el orden de declaración debe ser: constantes, propiedades, constructor y finalmente los métodos.
 
