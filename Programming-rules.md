@@ -1,212 +1,277 @@
-# Reglas de Programación — Laravel
+Programming Rules — Laravel
 
-## 1. Reglas Generales
+1. General Rules
 
-- El código debe mantenerse limpio, organizado, legible y consistente.
-- Todo el código del proyecto debe estar escrito **100% en inglés**, incluyendo nombres de clases, métodos, variables, atributos, rutas, mensajes y demás elementos del código.
-- Se debe aplicar el principio **DRY (Don't Repeat Yourself)**, evitando duplicar lógica innecesariamente.
-- No se deben dejar instrucciones de depuración como `echo`, `die()` o `dd()` en código destinado a producción.
-- El proyecto debe utilizar **Laravel Pint** para estandarizar automáticamente el formato del código.
-- Ningun archivo debe tener comentarios, excepto, el archivo correspondiente al modelo para listar los atributos de la clase. 
-* Todos los archivos deben incluir en la parte superior un comentario con la información del autor del código.
-* Los nombres de las clases deben escribirse en singular y con PascalCase (ejemplo: Product, Payment).
-* Los nombres de las variables y de las instancias de objetos deben comenzar en minúscula y utilizar camelCase (ejemplo: $product, $payment).
-* Está strictly prohibido utilizar variables globales.
+The code must be kept clean, organized, readable, and consistent.
 
----
+All project code must be written 100% in English, including class names, methods, variables, attributes, routes, messages, and other code elements.
 
-## 2. Reglas para Rutas (Routing)
+The DRY (Don't Repeat Yourself) principle must be applied, avoiding unnecessary duplication of logic.
 
-### Responsabilidad exclusiva
+Debugging instructions such as echo, die(), or dd() must not be left in code intended for production.
 
-- Toda ruta debe estar asociada a un **controlador**.
-- Las rutas deben limitarse únicamente a invocar métodos de controladores.
-- Está prohibido incluir en los archivos de rutas:
-  - Lógica de negocio.
-  - Closures.
-  - Validaciones.
-  - Procesamiento de datos.
-  - Funciones complejas.
-- Se debe utilizar el formato **String-based reference** para definir las rutas.
-* Los segmentos principales de las URLs deben almacenarse en variables en camelCase e inglés y reutilizarse mediante concatenación (ejemplo: $basePath = '/'; $productPath = 'products';).
-* Todas las rutas deben tener obligatoriamente un nombre asignado mediante el método ->name() escrito en minúsculas y camelCase.
-* Los parámetros numéricos que reciban los métodos de las rutas deben restringirse explícitamente agregando ->whereNumber('id').
-* Utilizar el verbo HTTP correspondiente según la acción realizada (GET para consultar, POST para guardar, PUT/PATCH para actualizar, DELETE para eliminar).
-* Está prohibido modificar datos mediante rutas con verbo GET.
+The project must use Laravel Pint to automatically standardize code formatting.
 
----
+No file should contain comments, except the file corresponding to the model, where comments are allowed to list the class attributes.
 
-## 3. Reglas para Controladores (Controllers)
+All files must include a comment at the top containing information about the author of the code.
 
-### Responsabilidad
+Class names must be written in singular form and using PascalCase (e.g., Product, Payment).
 
-- Los controladores deben extender de la clase base `Controller` proporcionada por Laravel.
-- Los controladores deben comportarse como **"Traffic Hops"**: recibir la petición HTTP, delegar el trabajo correspondiente a otras capas de la aplicación y retornar una respuesta.
-- Los controladores no deben contener lógica de negocio compleja.
-- Está prohibido importar o invocar un controlador desde otro controlador.
-- La lógica reutilizable debe aislarse en clases independientes, como **Service Objects**.
-* Los controladores no deben crear dependencias reutilizables utilizando new ni resolverlas mediante app(); deben recibirse mediante inyección de dependencias en el constructor.
-* El controlador debe procesar la creación o actualización de registros utilizando únicamente los datos retornados por $request->validated().
-* Los métodos que muestran vistas deben retornar : View, los que redireccionan deben retornar : RedirectResponse y las acciones sin retorno : void.
-* Todas las claves dentro del arreglo asociativo $viewData deben estar en camelCase.
+Variable and object instance names must begin with a lowercase letter and use camelCase (e.g., $product, $payment).
 
+The use of global variables is strictly prohibited.
 
-### Validaciones
+2. Routing Rules
 
-- Está estrictamente prohibido realizar validaciones directamente dentro de los controladores.
-- Todas las validaciones deben implementarse mediante **Form Request Validation**.
-- Las reglas de validación no deben duplicarse entre diferentes controladores.
+Exclusive Responsibility
 
-### Tipado
+Every route must be associated with a controller.
 
-- Todos los parámetros de los métodos deben tener un tipo de dato explícito.
-- Todos los métodos deben especificar explícitamente su tipo de retorno.
+Routes must be limited exclusively to invoking controller methods.
 
-> > Ejemplo:
+The following are prohibited in route files:
 
-> > public function show(string $id): View
+Business logic.
 
-### Route Model Binding
+Closures.
 
-* No se debe utilizar Route Model Binding para inyectar directamente un modelo completo en los métodos del controlador.
-* Los métodos deben recibir el identificador como un string.
+Validations.
 
-### Paso de datos a las vistas
+Data processing.
 
-* Todos los datos enviados desde el controlador a una vista deben estar contenidos en un único arreglo asociativo denominado $viewData.
-* No se debe utilizar compact() para enviar datos a las vistas.
+Complex functions.
 
-> > Ejemplo:
+The String-based reference format must be used to define routes.
 
-> > $viewData = [];
-> > $viewData['title'] = 'Products';
-> > $viewData['products'] = $products;
+The main URL segments must be stored in camelCase and English variables and reused through concatenation (e.g., $basePath = '/'; $productPath = 'products';).
 
-> > return view('product.index', $viewData);
+All routes must have a name assigned using the ->name() method, written in lowercase and camelCase.
 
-### Separación de responsabilidades
+Numeric parameters received by route methods must be explicitly restricted by adding ->whereNumber('id').
 
-* El controlador no debe definir ni contener elementos pertenecientes a la interfaz o capa visual.
-* El controlador únicamente prepara y entrega los datos necesarios para la respuesta.
+The appropriate HTTP verb must be used according to the action being performed (GET for querying, POST for storing, PUT/PATCH for updating, DELETE for deleting).
 
-***
+Modifying data through GET routes is prohibited.
 
-## 4. Reglas para Modelos y Bases de Datos (Eloquent)
+3. Controller Rules
 
-### Encapsulamiento
+Responsibility
 
-* Está prohibido acceder directamente a los atributos del modelo.
-* Se deben utilizar exclusivamente getters y setters.
+Controllers must extend Laravel's base Controller class.
 
-### Getters y Setters
+Controllers must behave as "Traffic Hops": receive the HTTP request, delegate the appropriate work to other application layers, and return a response.
 
-* Todos los atributos deben disponer de métodos get y set cuando corresponda.
-* Los setters deben recibir parámetros correctamente tipados.
-* Los getters deben especificar su tipo de retorno.
+Controllers must not contain complex business logic.
 
-### Orden de los métodos
+Importing or invoking one controller from another controller is prohibited.
 
-Los métodos dentro de un modelo deben agruparse visualmente y respetar estrictamente el siguiente orden:
+Reusable logic must be isolated into independent classes, such as Service Objects.
 
-1. Setters primitivos
-Métodos que modifican datos y reciben parámetros simples.
-2. Getters primitivos
-Métodos que devuelven datos primitivos y no reciben parámetros.
-3. Métodos no primitivos / relaciones
-Métodos relacionados con otros modelos, objetos complejos o colecciones.
+Controllers must not create reusable dependencies using new or resolve them using app(); dependencies must be received through constructor dependency injection.
 
-### Eloquent y consultas
+The controller must process record creation or updating using only the data returned by $request->validated().
 
-* Las interacciones con la base de datos deben realizarse mediante Eloquent o el Query Builder.
-* Se deben evitar las sentencias SQL crudas cuando exista una alternativa equivalente mediante Eloquent.
-* Las consultas deben utilizar parámetros correctamente vinculados para prevenir SQL Injection.
+Methods that display views must return : View, methods that redirect must return : RedirectResponse, and actions without a return value must return : void.
 
-### Eager Loading
-* Se debe utilizar Eager Loading mediante with() cuando se trabajen relaciones que puedan generar el problema N+1.
+All keys within the associative $viewData array must use camelCase.
 
-#### Mass Assignment
-* Los modelos deben declarar explícitamente los campos permitidos o protegidos contra asignación masiva mediante $fillable o $guarded.
+Validation
 
-> > Ejemplo:
+Performing validations directly inside controllers is strictly prohibited.
 
-> > protected $fillable = [
-> >     'name',
-> >     'price',
-> > ];
+All validations must be implemented using Form Request Validation.
 
-### Migraciones
+Validation rules must not be duplicated between different controllers.
 
-* Toda modificación de la estructura de la base de datos debe realizarse mediante archivos de migrations.
-* Las migraciones deben ejecutarse de manera cronológica.
-* No se debe modificar manualmente la estructura de la base de datos cuando el cambio pueda realizarse mediante una migration.
-* Cada modelo debe guardarse dentro de app/Models/ en singular y PascalCase.
-* Es obligatorio documentar en el encabezado de cada modelo un bloque PHPDoc con la anotación @property para listar todas las columnas de la tabla y sus tipos de datos (este es el único comentario permitido en la clase).
-* Los atributos del modelo no deben declararse como propiedades privadas normales, ya que Eloquent los administra dinámicamente mediante $attributes.
-* Los getters deben manipular internamente $this->attributes['column']. Los setters deben recibir un parámetro tipado, retornar : void y asignar mediante $this->attributes['column'].
-* El identificador principal debe contar únicamente con el método getId(): int. Está estrictamente prohibido crear setId().
-* Los modelos deben declarar explícitamente public $timestamps = true;, $fillable y $guarded = ['id'];.
-* No se debe incluir el trait use HasFactory; en la clase si no existe físicamente un archivo Factory correspondiente en la carpeta database/factories.
-* Toda migración debe tener los métodos up() y down() tipados explícitamente con : void. El método down() debe revertir exactamente lo realizado en up().
+Typing
 
-***
+All method parameters must have an explicit data type.
 
-## 5. Reglas para Vistas (Blade & HTML)
+All methods must explicitly specify their return type.
 
-### Blade
+Example:
 
-* Todas las vistas deben utilizar el motor de plantillas Blade.
-* Los archivos de vista deben tener la extensión:
+public function show(string $id): View
+
+Route Model Binding
+
+Route Model Binding must not be used to directly inject a complete model into controller methods.
+
+Methods must receive the identifier as a string.
+
+Passing Data to Views
+
+All data sent from the controller to a view must be contained in a single associative array called $viewData.
+
+compact() must not be used to send data to views.
+
+Example:
+
+$viewData = [];
+$viewData['title'] = 'Products';
+$viewData['products'] = $products;
+
+return view('product.index', $viewData);
+
+Separation of Responsibilities
+
+Controllers must not define or contain elements belonging to the interface or presentation layer.
+
+The controller must only prepare and provide the data required for the response.
+
+4. Model and Database Rules (Eloquent)
+
+Encapsulation
+
+Direct access to model attributes is prohibited.
+
+Only getters and setters must be used.
+
+Getters and Setters
+
+All attributes must have get and set methods when applicable.
+
+Setters must receive correctly typed parameters.
+
+Getters must specify their return type.
+
+Method Ordering
+
+Methods within a model must be visually grouped and strictly follow this order:
+
+Primitive setters
+Methods that modify data and receive simple parameters.
+
+Primitive getters
+Methods that return primitive data and do not receive parameters.
+
+Non-primitive methods / relationships
+Methods related to other models, complex objects, or collections.
+
+Eloquent and Queries
+
+Database interactions must be performed using Eloquent or the Query Builder.
+
+Raw SQL statements should be avoided when an equivalent Eloquent alternative exists.
+
+Queries must use properly bound parameters to prevent SQL Injection.
+
+Eager Loading
+
+Eager Loading must be used through with() when working with relationships that may generate the N+1 problem.
+
+Mass Assignment
+
+Models must explicitly declare the fields that are allowed or protected against mass assignment using $fillable or $guarded.
+
+Example:
+
+protected $fillable = [
+    'name',
+    'price',
+];
+
+Migrations
+
+Any modification to the database structure must be performed through migration files.
+
+Migrations must be executed chronologically.
+
+The database structure must not be modified manually when the change can be performed through a migration.
+
+Each model must be stored inside app/Models/ using singular and PascalCase naming.
+
+Every model must include a PHPDoc block in its header with the @property annotation listing all table columns and their data types (this is the only comment allowed in the class).
+
+Model attributes must not be declared as normal private properties, since Eloquent manages them dynamically through $attributes.
+
+Getters must internally manipulate $this->attributes['column']. Setters must receive a typed parameter, return : void, and assign the value through $this->attributes['column'].
+
+The primary identifier must only have the getId(): int method. Creating a setId() method is strictly prohibited.
+
+Models must explicitly declare public $timestamps = true;, $fillable, and $guarded = ['id'];.
+
+The use HasFactory trait must not be included in the class if there is no corresponding Factory file physically present in the database/factories folder.
+
+Every migration must explicitly type the up() and down() methods with : void. The down() method must exactly revert what was performed in up().
+
+5. View Rules (Blade & HTML)
+
+Blade
+
+All views must use the Blade templating engine.
+
+View files must have the extension:
 .blade.php
-* Está prohibido utilizar etiquetas de PHP puro:
-> > <?php ?>
-**Se deben utilizar las directivas proporcionadas por Blade:**
-> > @if
-> > @foreach
-> > @while
-> > @csrf
-> > @extends
-> > @section
-> > @yield
-* Las vistas deben reutilizar la estructura mediante Blade Template Inheritance.
-* Toda vista debe extender del layout principal del proyecto, para evitar duplicación de estructuras HTML.
 
-### Seguridad
+Using pure PHP tags is prohibited:
+<?php ?>
 
-* Los datos dinámicos deben renderizarse utilizando {{ }}, aprovechando el escape automático de Blade.
-* Todos los formularios que utilicen el método POST deben incluir obligatoriamente:
+The directives provided by Blade must be used:
+
+@if
+@foreach
+@while
+@csrf
+@extends
+@section
+@yield
+
+Views must reuse the structure through Blade Template Inheritance.
+
+Every view must extend the project's main layout to avoid duplication of HTML structures.
+
+Security
+
+Dynamic data must be rendered using {{ }}, taking advantage of Blade's automatic escaping.
+
+All forms using the POST method must obligatorily include:
+
 @csrf
 
-### Localización
+Localization
 
-* Los textos de las vistas no deben estar codificados permanentemente en un único idioma cuando requieran soporte multilingüe.
-* Se debe utilizar el sistema de Localization proporcionado por Laravel.
+View text must not be permanently hardcoded in a single language when multilingual support is required.
 
-***
+Laravel's Localization system must be used.
 
-## 6. Reglas de Estado y Configuración
+6. State and Configuration Rules
 
-### Sesiones
+Sessions
 
-* En las variables de sesión únicamente se deben almacenar:
-> > * Tipos de datos primitivos.
-> > * Arreglos
-* Está prohibido almacenar objetos completos de clases en la sesión.
-* El archivo .env se utiliza para la configuración específica del entorno local.
-* El archivo .env nunca debe subirse al control de versiones.
-* Las credenciales, contraseñas, claves API y demás información sensible deben mantenerse fuera del repositorio.
-* Cada controlador que retorne vistas debe tener una carpeta asociada en resources/views/, escrita en singular y minúscula (ejemplo: resources/views/payment/).
-* Al mostrar atributos de objetos en las plantillas Blade, se debe llamar obligatoriamente a sus getters (ejemplo: {{ $product->getName() }}).
-* Los formularios de edición o eliminación deben especificar el método correspondiente mediante @method('PUT') o @method('DELETE').
-* Los mensajes de error de validación deben mostrarse utilizando la variable $errors.
-* Está prohibido utilizar @vite o depender de compilación mediante NPM. Los archivos estáticos (CSS, JS, imágenes) deben ubicarse directamente dentro de public/ y enlazarse utilizando la función helper asset().
+Only the following may be stored in session variables:
 
-***
+Primitive data types.
 
-## 7. Inversión de Dependencias y Arquitectura (SOLID & DIP)
+Arrays.
 
-* Las clases de alto nivel, como los controladores, no deben depender directamente de implementaciones concretas de bajo nivel.
-* Las dependencias deben definirse mediante interfaces.
-* La implementación concreta debe vincularse mediante un Service Provider.
-* En los constructores de las clases no se debe utilizar la promoción de propiedades. Se debe declarar la propiedad privada en la cabecera de la clase y asignarla manualmente dentro del cuerpo del constructor.
-* Dentro de cualquier clase, el orden de declaración debe ser: constantes, propiedades, constructor y finalmente los métodos.
+Storing complete class objects in the session is prohibited.
 
+The .env file is used for local environment-specific configuration.
+
+The .env file must never be committed to version control.
+
+Credentials, passwords, API keys, and other sensitive information must be kept outside the repository.
+
+Each controller that returns views must have an associated folder in resources/views/, written in singular and lowercase form (e.g., resources/views/payment/).
+
+When displaying object attributes in Blade templates, getters must always be called (e.g., {{ $product->getName() }}).
+
+Edit or delete forms must specify the corresponding method using @method('PUT') or @method('DELETE').
+
+Validation error messages must be displayed using the $errors variable.
+
+Using @vite or relying on NPM compilation is prohibited. Static files (CSS, JS, and images) must be placed directly inside public/ and linked using the asset() helper function.
+
+7. Dependency Inversion and Architecture (SOLID & DIP)
+
+High-level classes, such as controllers, must not directly depend on concrete low-level implementations.
+
+Dependencies must be defined through interfaces.
+
+The concrete implementation must be bound through a Service Provider.
+
+Property promotion must not be used in class constructors. The private property must be declared in the class header and assigned manually inside the constructor.
+
+Within any class, declarations must follow this order: constants, properties, constructor, and finally methods.
