@@ -73,4 +73,4 @@
 
 ## 4. Architecture diagram
 
-<img width="2000" height="1000" alt="LUMEdiagram" src="https://github.com/user-attachments/assets/7017b8d3-6e10-4d88-8dfe-8e3e5fd2a68d" />
+<img width="1000" height="950" alt="LUMEdiagram" src="https://github.com/user-attachments/assets/7017b8d3-6e10-4d88-8dfe-8e3e5fd2a68d" />
