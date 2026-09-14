@@ -1,4 +1,5 @@
 ## 1. Logo
+<img width="800" height="800" alt="logo_lume" src="https://github.com/user-attachments/assets/840f68ee-c911-48a1-8aab-66cf5938e83f" />
 
 ***
 
