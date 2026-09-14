@@ -59,7 +59,6 @@
 
 - **For the business (LUMÉ brand):** having its own digital sales channel with centralized inventory, order, and payment management — without depending on a third-party marketplace — giving full control over brand experience and customer data.
 - **For customers:** a simple, self-contained purchase flow (browse → cart → checkout → payment → receipt), access to their order history, and the ability to make informed decisions via other buyers' reviews before purchasing.
-- **For the academic/technical team:** the project serves as a real-world case study of disciplined Laravel architecture — with strict separation of concerns (routes ↔ controllers ↔ FormRequests ↔ models), dependency inversion (the `ImageStorage` interface for image storage is a good example), and a collaborative feature-branch workflow.
 
 ***
 
