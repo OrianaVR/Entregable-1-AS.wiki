@@ -43,3 +43,11 @@ Downloads a PDF of the order + payment details, built with `barryvdh/laravel-dom
 ```
 - Route: `routes/web.php:68` (`GET /order/{id}/receipt`, `role:user,admin`)
 - Template: `resources/views/payment/receipt.blade.php`
+
+## Skincare Routine (Home Page)
+
+Home page shows categories as numbered routine steps (cleanser → serum → moisturizer → sunscreen), each with its products listed underneath.
+
+- `HomeController::index()`, `app/Http/Controllers/HomeController.php:13`
+- Categories eager-loaded with their products at line 19: `Category::with('products')->get()`
+- Rendered in `resources/views/home/index.blade.php:27`, looping over `routineCategories` and numbering each step with `$index + 1`
