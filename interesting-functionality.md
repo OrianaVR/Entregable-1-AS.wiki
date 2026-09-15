@@ -1,55 +1,45 @@
-# LUMÉ — Key Features
+# Key Features
 
-## 1. Product Search
+## Product Search
 
-Filters the catalog by product name or brand using a query string parameter (?search=...), with featured products always sorted first regardless of the search term.
+Search box on the catalog page filters by name or brand (`?search=...`). Featured items always show up first no matter what you search for.
 
-**Implementation:**
-- `app/Http/Controllers/ProductController.php:27` — index() method
-- `app/Http/Controllers/ProductController.php:34` — search term is read from the request:
-```php
-  $searchTerm = (string) $request->query('search', '');
-```
-- `app/Http/Controllers/ProductController.php:37-39` — filter logic:
+- Logic lives in `ProductController::index()`, `app/Http/Controllers/ProductController.php:27`
+- Search term pulled from the query string at line 34: `$request->query('search', '')`
+- Filtering happens at lines 37-39 with a `LIKE` on `name` and `brand`
+- View: `resources/views/product/index.blade.php`
+
 ```php
   if ($searchTerm !== '') {
       $viewData['products'] = Product::where('name', 'LIKE', '%'.$searchTerm.'%')
-          ->orWhere('brand', 'LIKE', '%'.$searchTerm.'%')
-```
-- View: `resources/views/product/index.blade.php`
+```     
 
-## 2. Featured Products
+## Featured Products
 
-A boolean flag on products that highlights select items with a badge and always sorts them first in product listings.
+Simple boolean on the `products` table (`featured`) used to pin certain products to the top and show a badge on them.
 
-**Implementation:**
-- Migration: `database/migrations/2026_09_14_204713_add_featured_to_products_table.php:12`
-```php
-  $table->boolean('featured')->default(false);
-```
-- Model: `app/Models/Product.php:72` (`setFeatured()`) and `app/Models/Product.php:117` (`getFeatured()`)
-- Sorting: `app/Http/Controllers/ProductController.php:40` and `:44`
-```php
-  ->orderByDesc('featured')
-```
-- Badge display: `resources/views/home/index.blade.php:47` and `resources/views/product/index.blade.php:47`
+- Column added in `database/migrations/2026_09_14_204713_add_featured_to_products_table.php:12`
+- `setFeatured()` / `getFeatured()` in `app/Models/Product.php:72` and `:117`
+- Sort order handled in `ProductController.php:40` / `:44` (`orderByDesc('featured')`)
+- Badge rendering in `home/index.blade.php:47` and `product/index.blade.php:47`
+    ->orWhere('brand', 'LIKE', '%'.$searchTerm.'%')
+
 ```blade
   @if ($product->getFeatured())
       <span class="badge ...">{{ __('product.featuredBadge') }}</span>
   @endif
 ```
 
-## 3. PDF Purchase Receipt
+## PDF Receipt
 
-Generates and downloads a PDF summary of an order and its payment, using the barryvdh/laravel-dompdf package.
+Downloads a PDF of the order + payment details, built with `barryvdh/laravel-dompdf`.
 
-**Implementation:**
-- Dependency: `composer.json:10` — `"barryvdh/laravel-dompdf": "^3.1"`
-- `app/Http/Controllers/PaymentController.php:18` — `receipt()` method
-- `app/Http/Controllers/PaymentController.php:40-42` — PDF generation:
+- Package in `composer.json:10`
+- `PaymentController::receipt()`, `app/Http/Controllers/PaymentController.php:18`
+- PDF built and streamed at lines 40-42:
 ```php
   $pdf = Pdf::loadView('payment.receipt', ['viewData' => $viewData]);
   return $pdf->download('receipt-order-'.$order->getId().'.pdf');
 ```
-- Route: `routes/web.php:68` — `GET /order/{id}/receipt`, protected with `middleware('role:user,admin')`
-- PDF template: `resources/views/payment/receipt.blade.php`
+- Route: `routes/web.php:68` (`GET /order/{id}/receipt`, `role:user,admin`)
+- Template: `resources/views/payment/receipt.blade.php`
