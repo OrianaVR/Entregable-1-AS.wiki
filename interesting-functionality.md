@@ -2,10 +2,10 @@
 
 ## 1. Product Search
 
-Filters the catalog by product name or brand using a query string parameter (`?search=...`), with featured products always sorted first regardless of the search term.
+Filters the catalog by product name or brand using a query string parameter (?search=...), with featured products always sorted first regardless of the search term.
 
 **Implementation:**
-- `app/Http/Controllers/ProductController.php:27` — `index()` method
+- `app/Http/Controllers/ProductController.php:27` — index() method
 - `app/Http/Controllers/ProductController.php:34` — search term is read from the request:
 ```php
   $searchTerm = (string) $request->query('search', '');
@@ -20,7 +20,7 @@ Filters the catalog by product name or brand using a query string parameter (`?s
 
 ## 2. Featured Products
 
-A boolean flag on `products` that highlights select items with a badge and always sorts them first in product listings.
+A boolean flag on products that highlights select items with a badge and always sorts them first in product listings.
 
 **Implementation:**
 - Migration: `database/migrations/2026_09_14_204713_add_featured_to_products_table.php:12`
@@ -41,7 +41,7 @@ A boolean flag on `products` that highlights select items with a badge and alway
 
 ## 3. PDF Purchase Receipt
 
-Generates and downloads a PDF summary of an order and its payment, using the `barryvdh/laravel-dompdf` package.
+Generates and downloads a PDF summary of an order and its payment, using the barryvdh/laravel-dompdf package.
 
 **Implementation:**
 - Dependency: `composer.json:10` — `"barryvdh/laravel-dompdf": "^3.1"`
