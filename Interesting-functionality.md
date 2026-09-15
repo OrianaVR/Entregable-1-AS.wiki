@@ -2,7 +2,7 @@
 
 ## Product Search
 
-Search box on the catalog page filters by name or brand (`?search=...`). Featured items always show up first no matter what you search for.
+On the catalog page there's a search bar where you can type a product's name or brand, and the list filters automatically to show only matching items. If nothing matches, it just shows a "no results" message.
 
 - Logic lives in `ProductController::index()`, `app/Http/Controllers/ProductController.php:27`
 - Search term pulled from the query string at line 34: `$request->query('search', '')`
@@ -16,7 +16,7 @@ Search box on the catalog page filters by name or brand (`?search=...`). Feature
 
 ## Featured Products
 
-Simple boolean on the `products` table (`featured`) used to pin certain products to the top and show a badge on them.
+Some products can be marked as "featured" so they show up first on both the catalog and the home page, with a special badge on the image to catch the eye. Right now this can only be set manually in the seed data — there's no way to toggle it from the admin panel yet.
 
 - Column added in `database/migrations/2026_09_14_204713_add_featured_to_products_table.php:12`
 - `setFeatured()` / `getFeatured()` in `app/Models/Product.php:72` and `:117`
@@ -32,7 +32,7 @@ Simple boolean on the `products` table (`featured`) used to pin certain products
 
 ## PDF Receipt
 
-Downloads a PDF of the order + payment details, built with `barryvdh/laravel-dompdf`.
+Once a customer places and pays for an order, they can download a receipt as a PDF with the order number, date, delivery address, purchased products, quantities, and total paid. Customers can only download their own.
 
 - Package in `composer.json:10`
 - `PaymentController::receipt()`, `app/Http/Controllers/PaymentController.php:18`
@@ -46,7 +46,7 @@ Downloads a PDF of the order + payment details, built with `barryvdh/laravel-dom
 
 ## Skincare Routine (Home Page)
 
-Home page shows categories as numbered routine steps (cleanser → serum → moisturizer → sunscreen), each with its products listed underneath.
+Instead of showing products in a plain list, the home page organizes them as steps in a skincare routine (cleanser, serum, moisturizer, sunscreen, etc.), each with a short explanation of what that step is for and the products available in that category.
 
 - `HomeController::index()`, `app/Http/Controllers/HomeController.php:13`
 - Categories eager-loaded with their products at line 19: `Category::with('products')->get()`
