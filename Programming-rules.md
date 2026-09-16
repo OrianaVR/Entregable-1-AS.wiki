@@ -30,7 +30,7 @@ The following are prohibited in route files:
 * Data processing.
 * Complex functions.
 
-* The String-based reference format must be used to define routes.
+* The class-based reference format must be used to define routes.
 * The main URL segments must be stored in camelCase and English variables and reused through concatenation (e.g., $basePath = '/'; $productPath = 'products';).
 * All routes must have a name assigned using the ->name() method, written in lowercase and camelCase.
 * Numeric parameters received by route methods must be explicitly restricted by adding ->whereNumber('id').
