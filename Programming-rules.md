@@ -208,6 +208,5 @@ The directives provided by Blade must be used:
 
 * High-level classes, such as controllers, must not directly depend on concrete low-level implementations.
 * Dependencies must be defined through interfaces.
-* The concrete implementation must be bound through a Service Provider.
 * Property promotion must not be used in class constructors. The private property must be declared in the class header and assigned manually inside the constructor.
 * Within any class, declarations must follow this order: constants, properties, constructor, and finally methods.
