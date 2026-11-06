@@ -142,7 +142,7 @@ Example:
 * Model attributes must not be declared as normal private properties, since Eloquent manages them dynamically through $attributes.
 * Getters must internally manipulate $this->attributes['column']. Setters must receive a typed parameter, return : void, and assign the value through $this->attributes['column'].
 * The primary identifier must only have the getId(): int method. Creating a setId() method is strictly prohibited.
-* Models must explicitly declare public $timestamps = true;, $fillable, and $guarded = ['id'];.
+* Models must explicitly declare $fillable, and $guarded = ['id'];.
 * The use HasFactory trait must not be included in the class if there is no corresponding Factory file physically present in the database/factories folder.
 * Every migration must explicitly type the up() and down() methods with : void. The down() method must exactly revert what was performed in up().
 
