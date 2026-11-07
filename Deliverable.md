@@ -64,7 +64,9 @@
 
 ## 3. Class diagram
 
-<img width="2369" height="2070" alt="LUMÉ_Store (1)" src="https://github.com/user-attachments/assets/7844f2d2-9d97-4e5e-84f3-9bfc765cdcb3" />
+![Class diagram](
+<img width="2369" height="2070" alt="LUMÉ_Store (1)" src="https://github.com/user-attachments/assets/3dfaf798-5521-4be3-b571-bf34d54f0468" />
+)
 
 [Link of class diagram](https://lucid.app/lucidspark/3cc210e5-78fd-44b9-a920-b9f49bcaf92c/edit?viewport_loc=-2367%2C-660%2C4689%2C2331%2C0_0&invitationId=inv_260a2e95-1be9-49a7-9d78-ddf00e50f12b)
 
