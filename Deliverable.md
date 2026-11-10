@@ -64,7 +64,8 @@
 
 ## 3. Class diagram
 
-<img width="900" alt="Class diagram" src="https://github.com/user-attachments/assets/71fc9801-7111-498a-aefc-52c6f234533e" />
+<img width="900" alt="Class diagram" src="https://github.com/user-attachments/assets/8c5ced7e-7088-4e3d-a3bd-50ae2f340c6b" />
+
 
 
 [Link of class diagram](https://lucid.app/lucidspark/3cc210e5-78fd-44b9-a920-b9f49bcaf92c/edit?viewport_loc=-2367%2C-660%2C4689%2C2331%2C0_0&invitationId=inv_260a2e95-1be9-49a7-9d78-ddf00e50f12b)
