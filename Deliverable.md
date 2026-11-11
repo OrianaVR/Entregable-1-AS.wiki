@@ -74,4 +74,8 @@
 
 ## 4. Architecture diagram
 
-<img width="1000" height="850" alt="LUMEdiagram" src="https://github.com/user-attachments/assets/7017b8d3-6e10-4d88-8dfe-8e3e5fd2a68d" />
+
+**PDF:**
+
+[LUMEdiagram (2).pdf](https://github.com/user-attachments/files/34667488/LUMEdiagram.2.pdf)
+
